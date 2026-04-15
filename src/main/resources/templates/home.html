@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Data Mahasiswa</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        header {
+            border-bottom: 2px solid #eef2f7;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #1a73e8;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .welcome-msg {
+            color: #5f6368;
+            margin-top: 5px;
+        }
+
+        /* Tombol Navigasi */
+        .nav-actions {
+            margin-bottom: 25px;
+        }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            background-color: #1a73e8;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: #1557b0;
+        }
+
+        /* Styling Tabel */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        thead {
+            background-color: #1a73e8;
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #9aa0a6;
+            font-style: italic;
+        }
+
+        .logout-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-logout {
+            color: #d93025;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-logout:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>MY Website 20230140236</h1>
+        <p class="welcome-msg">Selamat datang di aplikasi!</p>
+    </header>
+
+    <div class="nav-actions">
+        <a th:href="@{/form}" class="btn-add">+ Input Data Mahasiswa</a>
+    </div>
+
+    <div class="table-container">
+        <h3>Data Mahasiswa</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>NIM</th>
+                <th>Jenis Kelamin</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="mhs, iterStat : ${mahasiswaList}">
+                <td th:text="${iterStat.count}">1</td>
+                <td th:text="${mhs.nama}">Nama</td>
+                <td th:text="${mhs.nim}">NIM</td>
+                <td th:text="${mhs.jenisKelamin}">Jenis Kelamin</td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(mahasiswaList)}">
+                <td colspan="4" style="text-align: center; color: #888;">Belum ada data mahasiswa.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="logout-section">
+        <a th:href="@{/}" class="btn-logout">Logout</a>
+    </div>
+</div>
+
+</body>
+</html>
